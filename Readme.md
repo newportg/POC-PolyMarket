@@ -27,6 +27,8 @@ Polymarket is the world's largest decentralized prediction market. It allows use
 * [Documentation site](https://docs.polymarket.com/)
 * [API site](https://docs.polymarket.com/api-reference/introduction)
 
+* [medium](https://medium.com/@gwrx2005/the-polymarket-api-architecture-endpoints-and-use-cases-f1d88fa6c1bf)
+
 Got it — you want an example of how to use the Polymarket Categories API to fetch available market categories.
 Polymarket’s API is GraphQL-based, so you can query categories along with their associated markets.
 Here’s a complete runnable Python example using requests to query the categories:
