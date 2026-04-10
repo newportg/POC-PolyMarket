@@ -27,3 +27,79 @@ Polymarket is the world's largest decentralized prediction market. It allows use
 * [Documentation site](https://docs.polymarket.com/)
 * [API site](https://docs.polymarket.com/api-reference/introduction)
 
+Got it — you want an example of how to use the Polymarket Categories API to fetch available market categories.
+Polymarket’s API is GraphQL-based, so you can query categories along with their associated markets.
+Here’s a complete runnable Python example using requests to query the categories:
+Pythonimport requests
+
+# Polymarket GraphQL endpoint
+API_URL = "https://gamma-api.polymarket.com/query"
+
+# GraphQL query to fetch categories and some related info
+query = """
+{
+  categories {
+    name
+    slug
+    markets {
+      id
+      question
+      slug
+    }
+  }
+}
+"""
+
+def fetch_categories():
+    try:
+        response = requests.post(API_URL, json={"query": query}, timeout=10)
+        response.raise_for_status()  # Raise error for HTTP issues
+        data = response.json()
+
+        # Check for GraphQL errors
+        if "errors" in data:
+            print("GraphQL Errors:", data["errors"])
+            return
+
+        categories = data.get("data", {}).get("categories", [])
+        if not categories:
+            print("No categories found.")
+            return
+
+        # Display categories and first few markets
+        for cat in categories:
+            print(f"Category: {cat['name']} (slug: {cat['slug']})")
+            for market in cat.get("markets", [])[:3]:  # Limit to first 3 markets
+                print(f"  - {market['question']} (slug: {market['slug']})")
+            print()
+
+    except requests.exceptions.RequestException as e:
+        print("Network or request error:", e)
+
+if __name__ == "__main__":
+    fetch_categories()
+
+How it works:
+
+API Endpoint:
+Polymarket’s GraphQL endpoint is https://gamma-api.polymarket.com/query.
+GraphQL Query:
+The query requests:
+
+categories → name, slug
+Related markets → id, question, slug
+
+
+Error Handling:
+
+Handles HTTP/network errors.
+Checks for GraphQL errors in the response.
+
+
+Output:
+Prints each category and up to 3 example markets.
+
+
+✅ This script is ready to run — just pip install requests if you don’t have it.
+If you want, I can also give you a JavaScript/Node.js version for the same API call.
+Do you want me to prepare that Node.js example too?
